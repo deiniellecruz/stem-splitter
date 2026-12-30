@@ -11,7 +11,7 @@ import numpy as np
 import soundfile as sf
 from PySide6.QtCore import QMimeData, QObject, QPoint, QPointF, QRect, QRectF, QRunnable, QSize, Qt, QThreadPool, QUrl, Signal
 from PySide6.QtGui import (
-    QColor, QDesktopServices, QDrag, QFont, QFontMetrics, QGuiApplication, QImage, QPainter, QPen, QPolygonF,
+    QColor, QDesktopServices, QDrag, QFont, QFontMetrics, QImage, QPainter, QPen, QPolygonF,
 )
 from PySide6.QtWidgets import (
     QAbstractButton, QApplication, QCheckBox, QComboBox, QHBoxLayout, QLabel, QListWidget, QMenu,
@@ -56,9 +56,8 @@ def track_key(e) -> tuple[int, bool] | None:
         if vk in _MAC_DIGIT_KEYS:
             return _MAC_DIGIT_KEYS[vk] - 1, shift
     else:
-        base = 2 if QGuiApplication.platformName() == "wayland" else 10
-        if base <= scan <= base + 8:
-            return scan - base, shift
+        if 10 <= scan <= 18:        # the same codes on X11 and Wayland
+            return scan - 10, shift
     if shift and not vk and not scan and key in _SHIFT_KEYS:
         return _SHIFT_KEYS.index(key), True
     return None
