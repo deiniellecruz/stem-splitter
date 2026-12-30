@@ -1969,7 +1969,7 @@ def test_shift_number_works_across_keyboard_layouts(monkeypatch, window, song, t
         ("win32", "windows", lambda n: (n + 1, 0x30 + n)),
         ("darwin", "cocoa", lambda n: (0, mac_vk[n])),
         ("linux", "xcb", lambda n: (n + 9, 0)),
-        ("linux", "wayland", lambda n: (n + 1, 0)),
+        ("linux", "wayland", lambda n: (n + 9, 0)),
     ]
     for plat, qt_plat, native in cases:
         monkeypatch.setattr(sys, "platform", plat)
